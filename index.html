@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trabajo Práctico - Visualización de Datos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="report-header">
+    <h1>Optimización de Surtido en Homecenters: Análisis de Venta Perdida</h1>
+    <p class="author"><strong>Estudiante:</strong> Luis Sebastián Toapanta Ñacato</p>
+    <p class="asignatura">Asignatura: Visualización de Datos | Maestría MBID (VIU)</p>
+    
+    <div class="project-links-container" style="margin-top: 15px; font-size: 14px;">
+      <p style="margin: 4px 0;">
+        <strong>• Entorno de Código Fuente:</strong> 
+        <a href="https://stackblitz.com/edit/stackblitz-starters-sqygjfcz?file=index.html" target="_blank" style="color: var(--promart-orange); font-weight: 600; text-decoration: underline;">
+          Abrir Proyecto en StackBlitz
+        </a>
+      </p>
+      <p style="margin: 4px 0;">
+        <strong>• Cuadro de Mando Interactivo:</strong> 
+        <a href="https://datastudio.google.com/reporting/a3d07936-20bc-448c-bb06-58550b4d639a" target="_blank" style="color: var(--promart-orange); font-weight: 600; text-decoration: underline;">
+          Acceder directamente a Looker Studio
+        </a>
+      </p>
+    </div>
+  </header>
+
+  <main class="report-container">
+    
+    <section class="report-section">
+      <h2>1. Marco Teórico y Definición de Objetivos</h2>
+      <p>
+        De acuerdo con las directrices de la asignatura, todo proyecto de comunicación visual debe fundamentarse en una estrategia analítica clara[cite: 21, 62]. A continuación, se definen los pilares teóricos que guían este informe[cite: 95]:
+      </p>
+      
+      <div class="visualizacion-box" style="text-align: left; padding: 25px; background-color: #FAFAFA; border-left: 4px solid var(--promart-blue);">
+        <p style="margin-top: 0;"><strong>• Objetivo Central (Pregunta de Investigación):</strong> ¿Cómo impactan las roturas de stock en el rendimiento comercial de Promart Ecuador y qué estrategias geográficas y temporales deben aplicarse para mitigar la venta perdida en categorías clave? [cite: 38]</p>
+        <p><strong>• Audiencia Objetivo:</strong> Este reporte está dirigido al Comité de Operaciones, Logística y Gerencia Comercial de Promart Ecuador, quienes poseen el poder de decisión para modificar los flujos de abastecimiento y las políticas de inventario de seguridad[cite: 63, 219].</p>
+        <p><strong>• Mensaje Clave:</strong> El quiebre de stock no es solo una métrica de inventario aislada; es un drenaje financiero directo en categorías de alta rotación que destruye la lealtad y satisfacción del cliente (NPS) de forma medible[cite: 67, 221, 391].</p>
+        <p style="margin-bottom: 0;"><strong>• Fuente de Datos:</strong> Registro Histórico de Disponibilidad, Ventas Registradas y Auditorías de Surtido en Góndola de Tiendas Promart Ecuador (Dataset de Control Interno 2026)[cite: 36, 97].</p>
+      </div>
+    </section>
+
+    <section class="report-section">
+      <h2>2. Justificación de Herramientas Tecnológicas</h2>
+      <p>
+        Para resolver la problemática planteada, se seleccionó estratégicamente un enfoque de arquitectura híbrida de inteligencia de negocios, cumpliendo con el requisito mínimo de utilizar al menos dos herramientas analíticas[cite: 49, 74, 96]:
+      </p>
+      <ul>
+        <li style="margin-bottom: 10px;">
+          <strong>Looker Studio (Google):</strong> Elegida por su capacidad nativa de integración con repositorios en la nube y su potencia para el despliegue de cuadros de mando dinámicos[cite: 88]. Permite a la audiencia realizar filtros interactivos por dimensiones de tiempo y espacio, facilitando un autodiagnóstico ágil a nivel ejecutivo[cite: 87, 217].
+        </li>
+        <li style="margin-bottom: 10px;">
+          <strong>Python (Pandas, Matplotlib y Seaborn):</strong> Seleccionada debido a sus capacidades avanzadas de procesamiento de datos numéricos y su rigurosidad para el modelado de análisis exploratorio de datos (EDA)[cite: 57]. Es la herramienta idónea para aislar correlaciones y tendencias estacionales complejas mediante código reproducible[cite: 132, 224].
+        </li>
+      </ul>
+    </section>
+
+    <section class="report-section page-break">
+      <h2>3. Diagnóstico Geográfico y de Categorías (Looker Studio)</h2>
+      <p>
+        A través de la primera herramienta, evaluamos la distribución del impacto a nivel nacional y cuáles son los departamentos más afectados en términos de pérdidas monetarias por desabastecimiento[cite: 89, 451].
+      </p>
+
+      <div class="visualizacion-box dynamic-embed">
+        <iframe width="100%" height="750" src="https://datastudio.google.com/embed/reporting/a3d07936-20bc-448c-bb06-58550b4d639a/page/X202F" frameborder="0" style="border:0" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+        <span class="caption">Figura 1 y 2: Distribución geográfica de quiebres en Ecuador y comparativa de Venta Real vs. Venta Perdida por Categoría[cite: 129].</span>
+      </div>
+
+      <div class="analisis-texto">
+        <strong>Insight de Negocio (Filtro Geográfico):</strong> El análisis revela que <em>Herramientas y Maquinaria</em> concentra el mayor volumen de venta perdida teórica. Geográficamente, la tienda de Guayaquil lidera las incidencias, seguida por Quito, sugiriendo un cuello de botella en la cadena de distribución costera hacia los homecenters.
+      </div>
+    </section>
+
+    <section class="report-section page-break">
+      <h2>4. Comportamiento Temporal de las Roturas de Stock (Python)</h2>
+      <p>
+        Para entender si las roturas de stock corresponden a eventos aislados o a un problema estacional, se modeló la evolución mensual de la Tasa de Quiebre utilizando gráficos de líneas temporales[cite: 73, 220].
+      </p>
+      
+      <div class="visualizacion-box">
+        <img src="images/python_lineas_temporal.png" alt="Evolución Temporal de Quiebres" class="img-grafico">
+        <span class="caption">Figura 3: Evolución de la Tasa de Quiebre Promedio Mensual por Categoría[cite: 129].</span>
+      </div>
+      
+      <div class="analisis-texto">
+        <strong>Insight de Negocio (Tendencia Temporal):</strong> Se observa un pico crítico en las tasas de quiebre durante los meses de marzo y abril en la categoría de <em>Pinturas y Acabados</em>, coincidiendo con las temporadas de alta demanda de mantenimiento edilicio antes de los períodos lluviosos locales. Esto exige una planificación de compras anticipada (Forecasting).
+      </div>
+    </section>
+
+    <section class="report-section">
+      <h2>5. Impacto Directo en la Experiencia del Cliente</h2>
+      <p>
+        Por último, mediante un diagrama de dispersión (Scatter Plot), cruzamos los datos de inventario faltante con las encuestas de satisfacción para comprobar estadísticamente el impacto del quiebre en la lealtad del consumidor de Promart[cite: 79, 391].
+      </p>
+      
+      <div class="visualizacion-box" style="padding: 15px; margin-bottom: 15px;">
+        <img src="images/python_scatter.png" alt="Impacto en Satisfacción" class="img-grafico">
+        <span class="caption" style="margin-top: 8px;">Figura 4: Correlación entre la Tasa de Quiebre de Stock (%) y el Score de Satisfacción del Cliente[cite: 129].</span>
+      </div>
+      
+      <div class="analisis-texto" style="margin-top: 10px;">
+        <strong>Insight de Negocio (Causa-Efecto):</strong> El diagrama de dispersión confirma una correlación negativa perfecta. Cuando la Tasa de Quiebre supera el 10%, la satisfacción cae drásticamente por debajo del umbral mínimo aceptable (85%). Mantener la percha abastecida es vital para la retención del cliente.
+      </div>
+    </section>
+
+    <section class="report-section page-break">
+      <h2>6. Conclusiones y Recomendaciones Estratégicas</h2>
+      <p>
+        El análisis cruzado e interdisciplinar entre las herramientas de visualización dinámicas y las librerías estadísticas de programación permite extraer las siguientes conclusiones fundamentales para la toma de decisiones[cite: 132, 218]:
+      </p>
+
+      <div class="visualizacion-box" style="text-align: left; padding: 30px; background-color: #FAFAFA;">
+        <ul style="line-height: 1.8; margin-bottom: 0; padding-left: 20px; color: #334155;">
+          <li style="margin-bottom: 15px;">
+            <strong>Focalización Geográfica de Pérdidas:</strong> La concentración crítica de la venta perdida en la tienda de Guayaquil, impulsada fuertemente por el departamento de <em>Herramientas y Maquinaria</em>, evidencia fallas en el lead time de importación o en la distribución hacia la costa, requiriendo una revisión urgente del Hub logístico local.
+          </li>
+          <li style="margin-bottom: 15px;">
+            <strong>Estacionalidad Marcada del Quiebre:</strong> Las roturas de stock en <em>Pinturas y Acabados</em> se concentran estacionalmente en los meses de marzo y abril. Esto nos sirve para implementar un modelo de compras anticipadas al menos 60 días antes del repunte histórico para blindar la percha.
+          </li>
+          <li style="margin-bottom: 0;">
+            <strong>Riesgo Crítico en la Retención del Cliente:</strong> El análisis de regresión prueba de manera cuantitativa que una tasa de quiebre superior al 10% destruye los niveles tolerables de satisfacción (NPS), arrastrándolos por debajo del 85%[cite: 391].
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="report-footer">
+    <p>Trabajo Práctico | Convocatoria Ordinaria 2026 | Maestría en Big Data y Data Science (VIU) [cite: 25, 33]</p>
+  </footer>
+
+</body>
+</html>
